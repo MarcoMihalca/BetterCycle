@@ -108,9 +108,7 @@
 \end{titlepage}
 
 \tableofcontents
-\vspace{8pt}
-\hrule
-\vspace{8pt}
+\clearpage
 
 % =============================================================================
 % 1. INTRODUCERE
@@ -126,6 +124,7 @@ Majoritatea aplicațiilor de fitness afișează date brute (distanță, durată,
 
 Obiectivele principale sunt: arhitectură curată în \textbf{Kotlin + Jetpack Compose (Material 3)}, conformitate completă cu \textbf{Health Connect (Android 14+)}, validare cantitativă a modelului ML (MSE, MAE, monotonicitate), confidențialitate locală a cheii API, accesibilitate (Light/Dark, font mare, TalkBack) și acoperire prin teste unitare JUnit 4.
 
+\clearpage
 % =============================================================================
 % 2. ARHITECTURA & TEHNOLOGII
 % =============================================================================
@@ -198,6 +197,7 @@ HealthConnectApp/
     \-- java/ro/utcn/healthconnectapp/ # MainActivity, data/, ml/, ai/, ui/
 \end{lstlisting}
 
+\clearpage
 % =============================================================================
 % 3. GOOGLE HEALTH CONNECT
 % =============================================================================
@@ -237,6 +237,7 @@ Viteza medie se determină ca $v_{\text{med}} = d_{\text{km}} / (t_{\text{min}}/
   \label{fig:tab-ciclism}
 \end{figure}
 
+\clearpage
 % =============================================================================
 % 4. MACHINE LEARNING ON-DEVICE
 % =============================================================================
@@ -285,6 +286,7 @@ Modelul obține \textbf{$\text{Train MSE} = 0{,}000397$}, \textbf{$\text{Val MSE
   \label{fig:tab-ml}
 \end{figure}
 
+\clearpage
 % =============================================================================
 % 5. ANTRENOR AI
 % =============================================================================
@@ -306,6 +308,7 @@ Comportamentul asistentului este separat de cod prin fișierul editabil \texttt{
   \label{fig:tab-ai}
 \end{figure}
 
+\clearpage
 % =============================================================================
 % 6. DESIGN, ACCESIBILITATE & TESTARE
 % =============================================================================
@@ -318,6 +321,7 @@ Interfața Jetpack Compose~\cite{compose} a fost rafinată prin două runde de a
   \item \textbf{Verificare automată}: compilare curată (\texttt{:app:assembleDebug} --- 0 erori, 0 warning-uri Kotlin), verificare live pe emulatorul \texttt{Pixel\_10\_Pro\_Fold} și 3 suite de teste unitare JUnit 4 (\texttt{HealthModelsTest}, \texttt{CyclingEffortMlEngineTest}, \texttt{GeminiCoachPromptTest}).
 \end{itemize}
 
+\clearpage
 % =============================================================================
 % 7. CONCLUZII
 % =============================================================================
