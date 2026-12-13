@@ -1,4 +1,4 @@
-\documentclass[12pt,a4paper]{report}
+\documentclass[11pt,a4paper]{article}
 
 % Encodare si limba romana (compatibil 100% pdflatex / Overleaf)
 \usepackage[utf8]{inputenc}
@@ -7,10 +7,12 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 
-% Geometrie pagina si spatieri
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+% Geometrie compacta si spatieri curate
+\usepackage[a4paper, top=2.0cm, bottom=2.0cm, left=2.1cm, right=2.1cm]{geometry}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.14}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em, itemsep=2.5pt}
 
 % Grafica, tabele, matematica, cod si culori
 \usepackage{graphicx}
@@ -21,10 +23,10 @@
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning}
 \usepackage{listings}
 \usepackage{caption}
-\usepackage{subcaption}
+\captionsetup{font=small, labelfont=bf, skip=5pt}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[hidelinks, colorlinks=true, linkcolor=CycleTeal, urlcolor=CycleTeal, citecolor=CycleTeal]{hyperref}
@@ -37,33 +39,33 @@
 \definecolor{CycleBorder}{HTML}{CBD5E1}
 \definecolor{CodeBg}{HTML}{F8FAFC}
 
-% Stilizare capitole si antet
-\titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries\color{CycleInk}}
-  {\color{CycleTeal}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{8pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
-
+% Stilizare sectiuni compacte
 \titleformat{\section}
-  {\normalfont\Large\bfseries\color{CycleInk}}{\thesection}{0.8em}{}
+  {\normalfont\Large\bfseries\color{CycleInk}}
+  {\color{CycleTeal}\thesection.}{0.6em}{}[\vspace{-4pt}\color{CycleBorder}\titlerule]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
 \titleformat{\subsection}
-  {\normalfont\large\bfseries\color{CycleTeal}}{\thesubsection}{0.7em}{}
+  {\normalfont\normalsize\bfseries\color{CycleTeal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
 
 \pagestyle{fancy}
-\setlength{\headheight}{15pt}
+\setlength{\headheight}{14pt}
 \fancyhf{}
 \fancyhead[L]{\small\color{CycleMuted}CycleHealth --- Documentație Proiect (Calcul Mobil)}
 \fancyhead[R]{\small\color{CycleMuted}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% Configurare listings
 \lstset{
   backgroundcolor=\color{CodeBg},
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\footnotesize,
   frame=single,
   rulecolor=\color{CycleBorder},
   breaklines=true,
   columns=fullflexible,
-  keepspaces=true
+  keepspaces=true,
+  aboveskip=6pt,
+  belowskip=6pt
 }
 
 \begin{document}
@@ -73,23 +75,22 @@
 % =============================================================================
 \begin{titlepage}
   \centering
-  \vspace*{0.6cm}
+  \vspace*{0.5cm}
   {\large\bfseries UNIVERSITATEA TEHNICĂ DIN CLUJ-NAPOCA\par}
-  {\normalsize Facultatea de Automatică și Calculatoare\par}
-  {\normalsize Specializarea Calculatoare --- Anul IV\par}
+  {\normalsize Facultatea de Automatică și Calculatoare --- Specializarea Calculatoare (Anul IV)\par}
 
-  \vspace{2.4cm}
+  \vspace{2.2cm}
   \rule{\textwidth}{1.2pt}\par
-  \vspace{0.55cm}
+  \vspace{0.5cm}
   {\Huge\bfseries\color{CycleTeal} CycleHealth\par}
-  \vspace{0.35cm}
+  \vspace{0.3cm}
   {\Large\bfseries Aplicație Android pentru Telemetrie de Ciclism,\\
   Estimarea Efortului On-Device prin Machine Learning\\
   și Antrenor AI Conversațional\par}
-  \vspace{0.55cm}
+  \vspace{0.5cm}
   \rule{\textwidth}{1.2pt}\par
 
-  \vspace{1.2cm}
+  \vspace{1.0cm}
   {\large Documentație de Proiect --- Disciplina \textbf{Calcul Mobil}\par}
 
   \vfill
@@ -102,222 +103,167 @@
     \end{tabular}
   \end{flushleft}
 
-  \vspace{1.0cm}
+  \vspace{0.8cm}
   {\normalsize Cluj-Napoca, 2026\par}
 \end{titlepage}
 
 \tableofcontents
-\clearpage
+\vspace{8pt}
+\hrule
+\vspace{8pt}
 
 % =============================================================================
-% CAPITOLUL 1
+% 1. INTRODUCERE
 % =============================================================================
-\chapter{Introducere, Context și Obiective}
+\section{Introducere, Context și Obiective}
 
-\section{Context și motivație}
-Monitorizarea activității fizice pe dispozitive mobile a devenit o practică uzuală în rândul cicliștilor amatori și avansați. Totuși, majoritatea aplicațiilor existente se limitează la afișarea unor metrici brute (distanță, durată, puls mediu), fără a oferi o interpretare fiziologică clară a nivelului de efort, a riscului de oboseală sau a timpului optim de recuperare. În plus, multe soluții comerciale sunt excesiv de complexe și transferă date sensibile de sănătate către servere externe pentru calcule de bază.
-
-\textbf{CycleHealth} abordează aceste limitări printr-o aplicație nativă Android simplă, ușor de înțeles și explicat, construită pe o arhitectură curată fără supradimensionare (\emph{no overengineering}). Aplicația reunește trei componente complementare:
+Majoritatea aplicațiilor de fitness afișează date brute (distanță, durată, puls), fără o interpretare fiziologică clară a efortului sau a recuperării necesare, iar multe trimit date sensibile de sănătate în cloud. \textbf{CycleHealth} este o aplicație nativă Android simplă, ușor de explicat și întreținut, construită pe trei piloni integrați:
 \begin{enumerate}
-  \item \textbf{Telemetrie reală din Google Health Connect}: citire directă, pe dispozitiv, a distanței, vitezei medii, timpului pe bicicletă, ritmului cardiac, caloriilor arse, pașilor și sesiunilor de ciclism.
-  \item \textbf{Model de Machine Learning 100\% on-device}: rețea neuronală de tip Multi-Layer Perceptron (MLP) antrenată pe un set real de peste $806.000$ de înregistrări de ciclism, rulată local pe telefon în sub $1\text{ ms}$, fără conexiune la internet.
-  \item \textbf{Antrenor AI conversațional (Google AI Studio / Gemini 2.5 Flash)}: asistent de ciclism în limba română, ghidat de un fișier Markdown editabil (\texttt{ai\_coach\_persona.md}) și ancorat automat în datele reale din Health Connect și în predicțiile modelului ML.
+  \item \textbf{Google Health Connect}: citire reală, locală pe telefon, a distanței, vitezei medii, timpului pe bicicletă, ritmului cardiac, caloriilor arse, pașilor și sesiunilor de ciclism.
+  \item \textbf{Model ML 100\% on-device}: rețea neuronală Multi-Layer Perceptron (MLP) antrenată pe $806.189$ de înregistrări reale de ciclism, rulată local sub $1\text{ ms}$, fără internet.
+  \item \textbf{Antrenor AI (Google AI Studio / Gemini 2.5 Flash)}: coaching în limba română ghidat de un fișier Markdown editabil (\texttt{ai\_coach\_persona.md}) și ancorat automat în telemetria reală și predicția ML.
 \end{enumerate}
 
-\section{Obiectivele proiectului}
-\begin{itemize}
-  \item Construirea unei aplicații Android moderne în \textbf{Kotlin} și \textbf{Jetpack Compose (Material 3)}, cu o structură de cod \emph{self-explanatory} și separare clară a responsabilităților.
-  \item Integrarea oficială și sigură a \textbf{Google Health Connect} (inclusiv fluxurile obligatorii de confidențialitate pentru Android 14+ și suport complet de testare pe Android Emulator).
-  \item Antrenarea unui model ML reproducibil pe un dataset real de ciclism, cu validare cantitativă (MSE, MAE, monotonicitate fiziologică) și inferență locală eficientă.
-  \item Integrarea unui antrenor AI responsabil, cu ton natural, reguli clare de siguranță medicală și zero scurgeri de chei API în codul sursă.
-  \item Respectarea standardelor de accesibilitate (temă Light/Dark, scalare la font mare, TalkBack) și verificarea riguroasă prin teste unitare automate.
-\end{itemize}
+Obiectivele principale sunt: arhitectură curată în \textbf{Kotlin + Jetpack Compose (Material 3)}, conformitate completă cu \textbf{Health Connect (Android 14+)}, validare cantitativă a modelului ML (MSE, MAE, monotonicitate), confidențialitate locală a cheii API, accesibilitate (Light/Dark, font mare, TalkBack) și acoperire prin teste unitare JUnit 4.
 
 % =============================================================================
-% CAPITOLUL 2
+% 2. ARHITECTURA & TEHNOLOGII
 % =============================================================================
-\chapter{Arhitectura Aplicației și Tehnologii Utilizate}
+\section{Arhitectura Aplicației și Tehnologii Utilizate}
 
-\section{Stack tehnologic}
-Aplicația a fost dezvoltată cu un set minimal de dependențe oficiale, pentru a menține timpul de compilare redus și codul ușor de întreținut:
+Aplicația folosește un set minimal de dependențe oficiale (Tabelul~\ref{tab:tech-stack}) și o arhitectură \textbf{MVVM} plată pe trei niveluri (Figura~\ref{fig:architecture}), fără framework-uri grele de Dependency Injection sau baze de date redundante.
+
 \begin{table}[H]
   \centering
-  \caption{Tehnologiile și bibliotecile utilizate în proiectul CycleHealth.}
+  \small
+  \caption{Tehnologiile și bibliotecile utilizate în CycleHealth.}
   \label{tab:tech-stack}
-  \begin{tabular}{@{}llp{6.8cm}@{}}
+  \begin{tabular}{@{}llp{7.4cm}@{}}
     \toprule
     \textbf{Componentă} & \textbf{Tehnologie} & \textbf{Rol în aplicație} \\
     \midrule
-    Limbaj & Kotlin 1.9.22 (JVM 17) & Dezvoltare Android nativă, Coroutines și StateFlow \\
-    Interfață UI & Jetpack Compose, Material 3 & UI declarativ, 3 tab-uri, temă Light \& Dark \\
-    Date sănătate & AndroidX Health Connect 1.1 & Citire reală (\texttt{aggregate}, \texttt{readRecords}) și testare emulator (\texttt{insertRecords}) \\
+    Limbaj & Kotlin 1.9.22 (JVM 17) & Dezvoltare Android nativă, Coroutines, StateFlow \\
+    Interfață UI & Jetpack Compose, Material 3 & UI declarativ cu 3 tab-uri, temă Light \& Dark \\
+    Date sănătate & AndroidX Health Connect 1.1 & Citire reală (\texttt{aggregate}, \texttt{readRecords}) + test emulator (\texttt{insertRecords}) \\
     Machine Learning & Python 3 stdlib + Kotlin pur & Antrenare MLP pe CSV real și inferență locală $< 1\text{ ms}$ \\
-    Antrenor AI & Gemini 2.5 Flash REST API & Răspunsuri contextuale în română via \texttt{systemInstruction} \\
+    Antrenor AI & Gemini 2.5 Flash API & Răspunsuri contextuale în română via \texttt{systemInstruction} \\
     Testare & JUnit 4 & 3 suite automate de teste unitare (date, ML, prompt AI) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{Arhitectura MVVM pe trei niveluri}
-Pentru a evita complexitatea nenecesară (fără framework-uri grele de Dependency Injection sau baze de date locale redundante), aplicația folosește o arhitectură \textbf{MVVM} plată, organizată în trei pachete independente (\texttt{data/}, \texttt{ml/}, \texttt{ai/}) coordonate de un singur \texttt{HealthViewModel}.
-
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[
-    node distance=0.85cm and 0.6cm,
-    box/.style={rectangle, rounded corners=6pt, draw=CycleTeal, thick, fill=white, text width=11.8cm, align=center, inner sep=8pt},
-    vmbox/.style={rectangle, rounded corners=6pt, draw=CycleTeal, thick, fill=CycleTealSoft, text width=9.4cm, align=center, inner sep=8pt},
-    modbox/.style={rectangle, rounded corners=6pt, draw=CycleBorder, thick, fill=white, text width=4.15cm, align=center, inner sep=7pt},
-    arr/.style={-{Latex[length=2.5mm]}, thick, color=CycleTeal}
+    node distance=0.55cm and 0.5cm,
+    box/.style={rectangle, rounded corners=5pt, draw=CycleTeal, thick, fill=white, text width=12.6cm, align=center, inner sep=6pt},
+    vmbox/.style={rectangle, rounded corners=5pt, draw=CycleTeal, thick, fill=CycleTealSoft, text width=10.2cm, align=center, inner sep=6pt},
+    modbox/.style={rectangle, rounded corners=5pt, draw=CycleBorder, thick, fill=white, text width=4.05cm, align=center, inner sep=5pt},
+    arr/.style={-{Latex[length=2.2mm]}, thick, color=CycleTeal}
   ]
-    \node[box] (ui) {\textbf{Strat UI --- Jetpack Compose (Material 3)}\\
-      \small \texttt{DashboardScreen} (Ciclism) $\cdot$ \texttt{MlEffortScreen} (Analiză ML) $\cdot$ \texttt{AiCoachScreen} (Antrenor AI)};
+    \node[box] (ui) {\textbf{1. Interfața UI --- Jetpack Compose (Material 3)}\\
+      \footnotesize \texttt{DashboardScreen} (Ciclism) $\cdot$ \texttt{MlEffortScreen} (Analiză ML) $\cdot$ \texttt{AiCoachScreen} (Antrenor AI)};
 
-    \node[vmbox, below=of ui] (vm) {\textbf{\texttt{HealthViewModel}} (\texttt{StateFlow} unic + Coroutines)\\
-      \small Sincronizează telemetria reală, izolează simularea What-If și gestionează starea chat-ului AI};
+    \node[vmbox, below=of ui] (vm) {\textbf{2. \texttt{HealthViewModel}} (coordonator central \texttt{StateFlow})\\
+      \footnotesize Sincronizează datele reale, izolează simularea What-If și gestionează starea chat-ului AI};
 
-    \node[modbox, below left=1.0cm and -1.8cm of vm] (data) {\textbf{\texttt{data/}}\\
+    \node[modbox, below left=0.7cm and -1.8cm of vm] (data) {\textbf{\texttt{data/}}\\
       \footnotesize Google Health Connect\\
-      \footnotesize \texttt{HealthModels}\\
-      \footnotesize \texttt{ApiKeyStore}};
+      \footnotesize \texttt{HealthModels}, \texttt{ApiKeyStore}};
 
-    \node[modbox, below=1.0cm of vm] (ml) {\textbf{\texttt{ml/}}\\
+    \node[modbox, below=0.7cm of vm] (ml) {\textbf{\texttt{ml/}}\\
       \footnotesize \texttt{CyclingEffortMlEngine}\\
-      \footnotesize MLP $6\to12\to6\to4$\\
-      \footnotesize \texttt{cycling\_effort\_model.json}};
+      \footnotesize MLP $6\to12\to6\to4$ local};
 
-    \node[modbox, below right=1.0cm and -1.8cm of vm] (ai) {\textbf{\texttt{ai/}}\\
+    \node[modbox, below right=0.7cm and -1.8cm of vm] (ai) {\textbf{\texttt{ai/}}\\
       \footnotesize \texttt{GeminiCoachClient}\\
-      \footnotesize \texttt{ai\_coach\_persona.md}\\
-      \footnotesize Gemini 2.5 Flash};
+      \footnotesize \texttt{ai\_coach\_persona.md}};
 
     \draw[arr] (ui) -- (vm);
     \draw[arr] (vm) -- (ui);
-    \draw[arr] (vm.south) -- ++(0,-0.4) -| (data.north);
+    \draw[arr] (vm.south) -- ++(0,-0.3) -| (data.north);
     \draw[arr] (vm.south) -- (ml.north);
-    \draw[arr] (vm.south) -- ++(0,-0.4) -| (ai.north);
+    \draw[arr] (vm.south) -- ++(0,-0.3) -| (ai.north);
   \end{tikzpicture}
   \caption{Arhitectura pe trei niveluri a aplicației CycleHealth.}
   \label{fig:architecture}
 \end{figure}
 
-\section{Structura proiectului}
-Structura fișierelor din \texttt{HealthConnectApp/} este organizată astfel încât rolul fiecărui fișier să fie imediat evident:
 \begin{lstlisting}
 HealthConnectApp/
 |-- ml/train_effort_model.py           # Antrenare MLP in Python pur pe dataset real
 \-- app/src/main/
     |-- AndroidManifest.xml            # Permisiuni Health Connect, INTERNET, PrivacyRationale
-    |-- assets/
-    |   |-- cycling_effort_model.json  # Ponderile MLP antrenate + metrici de validare
-    |   \-- ai_coach_persona.md        # Ghid editabil de comportament al Antrenorului AI
-    \-- java/ro/utcn/healthconnectapp/
-        |-- MainActivity.kt            # Entry point + launcher permisiuni Health Connect
-        |-- data/                      # HealthConnectClientWrapper, HealthModels, ApiKeyStore
-        |-- ml/                        # CyclingEffortMlEngine, CyclingMlModels
-        |-- ai/                        # GeminiCoachClient (HTTPS + systemInstruction)
-        \-- ui/                        # HealthViewModel, Theme, components/, screens/
+    |-- assets/                        # cycling_effort_model.json & ai_coach_persona.md
+    \-- java/ro/utcn/healthconnectapp/ # MainActivity, data/, ml/, ai/, ui/
 \end{lstlisting}
 
 % =============================================================================
-% CAPITOLUL 3
+% 3. GOOGLE HEALTH CONNECT
 % =============================================================================
-\chapter{Integrarea Google Health Connect}
+\section{Integrarea Google Health Connect}
 
-\section{Colectarea datelor reale pe dispozitiv}
-\textbf{Google Health Connect} este platforma oficială Android pentru centralizarea datelor de sănătate și fitness (integrată nativ în Android 14+ și disponibilă prin Google Play pe Android 13 și versiunile anterioare). Deoarece tot schimbul de date are loc local, pe dispozitiv, aplicația nu necesită chei API de cloud sau autentificare OAuth externă.
-
-Clasa \texttt{HealthConnectClientWrapper} encapsulează toate operațiile cu SDK-ul \texttt{androidx.health.connect:connect-client:1.1.0-alpha07}:
+\textbf{Google Health Connect}~\cite{healthconnect} centralizează local datele de sănătate pe Android 14+ (fără cont cloud sau chei API de sănătate). Clasa \texttt{HealthConnectClientWrapper} implementează:
 \begin{itemize}
-  \item \textbf{Verificarea disponibilității}: distinge explicit între \texttt{AVAILABLE}, \texttt{NOT\_INSTALLED}, \texttt{UPDATE\_REQUIRED} și \texttt{NOT\_SUPPORTED}, oferind un buton direct spre Google Play atunci când este necesar.
-  \item \textbf{Permisiuni granulare (transparență)}: la pornirea inițială, aplicația solicită strict cele 5 permisiuni de citire (\texttt{READ\_STEPS}, \texttt{READ\_HEART\_RATE}, \texttt{READ\_TOTAL\_CALORIES\_BURNED}, \texttt{READ\_DISTANCE}, \texttt{READ\_EXERCISE}). Permisiunile de scriere (\texttt{WRITE\_*}) sunt cerute doar la cerere, când utilizatorul rulează funcția de populare de test pe emulator.
-  \item \textbf{Agregare și citire sigură}: folosește \texttt{aggregate()} pentru pași, calorii și distanță, respectiv \texttt{readRecords()} pentru eșantioanele de ritm cardiac și sesiunile de exerciții (pentru intervalele \emph{Azi} și \emph{Ultimele 7 zile}). Fiecare citire este izolată astfel încât acordarea parțială a permisiunilor să nu provoace excepții.
-  \item \textbf{Conformitate Android 14+}: \texttt{AndroidManifest.xml} declară blocul \texttt{<queries>} pentru \texttt{com.google.android.apps.healthdata} și activitatea \texttt{PrivacyRationaleActivity} (cu filtrele \texttt{ACTION\_SHOW\_PERMISSIONS\_RATIONALE} și \texttt{VIEW\_PERMISSION\_USAGE}).
+  \item \textbf{Permisiuni granulare}: cere la onboarding strict cele 5 permisiuni de citire (\texttt{READ\_STEPS}, \texttt{READ\_HEART\_RATE}, \texttt{READ\_TOTAL\_CALORIES\_BURNED}, \texttt{READ\_DISTANCE}, \texttt{READ\_EXERCISE}); permisiunile de scriere sunt solicitate doar la cerere pentru popularea pe emulator.
+  \item \textbf{Citire sigură și Android 14+}: folosește \texttt{aggregate()} pentru totaluri și \texttt{readRecords()} pentru puls și sesiuni (\emph{Azi} vs. \emph{7 zile}), izolat per metrică, plus activitatea obligatorie \texttt{PrivacyRationaleActivity}.
+  \item \textbf{Testare pe emulator}: opțiunea \emph{„Date test ciclism (Emulator)”} scrie prin \texttt{insertRecords()} o tură realistă (\emph{Tură Ciclism --- Feleacu}, $24{,}6\text{ km}$, $58\text{ min}$, $116\text{--}168\text{ BPM}$, $640\text{ kcal}$), citită ulterior real de dashboard (Figura~\ref{fig:tab-ciclism}).
 \end{itemize}
 
-\section{Calculul vitezei medii și al zonelor cardiace Tanaka}
-Din sesiunile de ciclism citite din Health Connect, aplicația calculează durata totală pe bicicletă și viteza medie:
+Viteza medie se determină ca $v_{\text{med}} = d_{\text{km}} / (t_{\text{min}}/60)$, iar pulsul maxim estimat folosește \textbf{formula Tanaka}~\cite{tanaka2001}:
 \begin{equation}
-  v_{\text{med}} = \frac{d_{\text{km}}}{t_{\text{min}} / 60} \quad [\text{km/h}]
+  \text{HR}_{\max} = 208 - 0{,}7 \times \text{vârstă}
 \end{equation}
-
-Pentru interpretarea ritmului cardiac, frecvența cardiacă maximă estimată este calculată prin \textbf{formula Tanaka}~\cite{tanaka2001}, recunoscută pentru precizia superioară față de formula clasică $220 - \text{vârstă}$:
-\begin{equation}
-  \text{HR}_{\max} = 208 - 0.7 \times \text{vârstă}
-\end{equation}
-
-Pe baza raportului $\text{HR}_{\text{med}} / \text{HR}_{\max}$, pulsul este încadrat automat în cele 5 zone de intensitate din Tabelul~\ref{tab:hr-zones}.
+încadrând pulsul mediu în cele 5 zone cardiace din Tabelul~\ref{tab:hr-zones}.
 
 \begin{table}[H]
   \centering
-  \caption{Clasificarea zonelor cardiace pe baza formulei Tanaka.}
+  \small
+  \caption{Zonele cardiace calculate pe baza formulei Tanaka ($\text{HR}_{\text{med}} / \text{HR}_{\max}$).}
   \label{tab:hr-zones}
-  \begin{tabular}{@{}lll@{}}
+  \begin{tabular}{@{}lllll@{}}
     \toprule
-    \textbf{Zonă} & \textbf{Procent din $\text{HR}_{\max}$} & \textbf{Semnificație fiziologică} \\
+    \textbf{Z1 Recuperare} & \textbf{Z2 Anduranță} & \textbf{Z3 Tempo} & \textbf{Z4 Prag} & \textbf{Z5 Maxim} \\
     \midrule
-    Z1 --- Recuperare & $< 60\%$ & Pedalare lejeră, refacere activă \\
-    Z2 --- Anduranță & $60\% - 70\%$ & Ritm confortabil (de conversație), bază aerobă \\
-    Z3 --- Tempo & $70\% - 80\%$ & Efort susținut, creșterea vitezei medii \\
-    Z4 --- Prag & $80\% - 90\%$ & Efort intens, urcări susținute / contratimp \\
-    Z5 --- Maxim & $\ge 90\%$ & Sprinturi și efort maximal pe termen scurt \\
+    $< 60\%$ (refacere) & $60\text{--}70\%$ (bază aerobă) & $70\text{--}80\%$ (ritm susținut) & $80\text{--}90\%$ (urcări/prag) & $\ge 90\%$ (sprinturi) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{Testare pe Android Emulator și ecranul principal}
-Pentru a permite testarea completă fără un telefon fizic cu ceas inteligent, aplicația oferă în meniul overflow opțiunea \emph{„Date test ciclism (Emulator)”}, care apelează API-ul oficial \texttt{HealthConnectClient.insertRecords(...)} și scrie în baza de date Health Connect o tură realistă (\emph{Tură Ciclism --- Feleacu}, $24{,}6\text{ km}$, $58\text{ min}$, puls $116\text{--}168\text{ BPM}$, $640\text{ kcal}$). Ulterior, ecranul principal (Figura~\ref{fig:tab-ciclism}) citește aceste date prin fluxul real de citire.
-
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.68\textwidth]{01_ciclism_dashboard.png}
-  \caption{Tab-ul \emph{Ciclism}: telemetrie reală din Google Health Connect, zona cardiacă Z3 Tempo, preview ML și lista de sesiuni.}
+  \includegraphics[width=0.52\textwidth]{01_ciclism_dashboard.png}
+  \caption{Tab-ul \emph{Ciclism}: date reale din Google Health Connect, zona Z3 Tempo, preview ML și sesiuni.}
   \label{fig:tab-ciclism}
 \end{figure}
 
 % =============================================================================
-% CAPITOLUL 4
+% 4. MACHINE LEARNING ON-DEVICE
 % =============================================================================
-\chapter{Modulul de Machine Learning On-Device}
+\section{Modulul de Machine Learning On-Device}
 
-\section{Setul de date real și preprocesarea}
-Modelul predictiv de efort și oboseală a fost antrenat prin scriptul reproducibil \texttt{ml/train\_effort\_model.py} (scris în Python 3 pur, fără dependențe externe) pe setul real de ciclism \texttt{cycling\_master\_dataset.csv}~\cite{cyclingdataset}.
-
-Deoarece fișierul CSV are aproximativ $340\text{ MB}$ și $806.189$ de rânduri, scriptul procesează datele în \textbf{streaming} linie cu linie ($\approx 11\text{ secunde}$), aplicând următoarele etape:
-\begin{enumerate}
-  \item \textbf{Filtrare de calitate}: păstrează cursele finalizate cu \texttt{data\_quality\_flag == "OK"} și valori fizic valide pentru distanță ($5\text{--}300\text{ km}$), durată ($10\text{ min} - 10\text{ h}$), viteză medie ($12\text{--}58\text{ km/h}$), elevație, pantă și vreme, rezultând \textbf{$654.954$ curse valide} (\emph{flat}: $171.351$, \emph{hilly}: $252.825$, \emph{mountainous}: $108.847$, \emph{mixed}: $121.931$).
-  \item \textbf{Eșantionare stratificată deterministă}: selectează echilibrat câte $750$ de curse per tip de teren ($3.000$ de curse reale cu \texttt{seed = 42}).
-  \item \textbf{Derivare fizico-fiziologică și generalizare pentru amatori}: estimează puterea mecanică (rezistență aerodinamică, rulare și gravitație), caloriile arse și încărcarea cardiovasculară din viteză, pantă, elevație, vânt, temperatură și rata de abandon a cursei; combină aceste profile cu ture de scară recreațională ($10\text{--}75\text{ km}$, $25\text{--}150\text{ min}$) pentru ca modelul să generalizeze corect pe datele din Google Health Connect.
-\end{enumerate}
-
-\section{Arhitectura rețelei neuronale MLP și inferența locală}
-Modelul este un \textbf{Multi-Layer Perceptron (MLP)} cu topologia $6 \to 12\text{ (ReLU)} \to 6\text{ (ReLU)} \to 4\text{ (Sigmoid)}$:
-\begin{equation}
-  \mathbf{h}_1 = \text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \quad
-  \mathbf{h}_2 = \text{ReLU}(\mathbf{W}_2 \mathbf{h}_1 + \mathbf{b}_2), \quad
-  \hat{\mathbf{y}} = \sigma(\mathbf{W}_3 \mathbf{h}_2 + \mathbf{b}_3)
-\end{equation}
-unde vectorul de intrare normalizat $\mathbf{x} \in [0, 1]^6$ conține: raportul puls mediu (Tanaka), raportul puls maxim, distanța, durata, viteza medie și caloriile arse. Vectorul de ieșire $\hat{\mathbf{y}} \in [0, 1]^4$ mapează direct în:
+\subsection{Dataset real și antrenare}
+Scriptul \texttt{ml/train\_effort\_model.py} (Python 3 pur) procesează în streaming ($\approx 11\text{ s}$) setul real \texttt{cycling\_master\_dataset.csv}~\cite{cyclingdataset} ($806.189$ înregistrări UCI/Figshare):
 \begin{itemize}
-  \item \textbf{Scor Efort} ($0\text{--}100$) și \textbf{Nivel Efort} (\emph{Recuperare}, \emph{Anduranță}, \emph{Tempo}, \emph{Prag});
-  \item \textbf{Risc Oboseală} ($0\text{--}100\%$) și \textbf{Timp recomandat de recuperare} ($4\text{--}48\text{ ore}$);
-  \item \textbf{Cadență optimă} ($65\text{--}100\text{ RPM}$);
-  \item \textbf{Scor de Pregătire / Formă} (\emph{Readiness}, $15\text{--}100$).
+  \item \textbf{Filtrare și stratificare}: selectează $654.954$ curse finalizate valide (\emph{flat}: $171.351$, \emph{hilly}: $252.825$, \emph{mountainous}: $108.847$, \emph{mixed}: $121.931$) și eșantionează determinist $3.000$ de curse pe cele 4 tipuri de teren (\texttt{seed = 42}).
+  \item \textbf{Derivare fizico-fiziologică}: calculează puterea mecanică, caloriile și încărcarea cardiovasculară din viteză, pantă, elevație, vânt, temperatură și rata de abandon, combinând profilurile reale cu ture de scară recreațională ($10\text{--}75\text{ km}$) pentru generalizare pe Health Connect.
 \end{itemize}
 
-Antrenarea s-a realizat prin \emph{mini-batch gradient descent} cu momentum ($240$ epoci, split $80/20$: $4.944$ eșantioane de antrenare și $1.236$ de validare), minimizând eroarea pătratică medie (MSE):
+\subsection{Arhitectura MLP, validare și inferență locală}
+Modelul este un \textbf{Multi-Layer Perceptron} $6 \to 12\text{ (ReLU)} \to 6\text{ (ReLU)} \to 4\text{ (Sigmoid)}$ antrenat $240$ epoci (split $80/20$: $4.944$ train / $1.236$ validare) prin minimizarea erorii pătratice medii (MSE):
 \begin{equation}
-  \text{MSE} = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{4} \sum_{j=1}^{4} \left(y_{ij} - \hat{y}_{ij}\right)^2
+  \hat{\mathbf{y}} = \sigma\!\left(\mathbf{W}_3\,\text{ReLU}\!\left(\mathbf{W}_2\,\text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1) + \mathbf{b}_2\right) + \mathbf{b}_3\right),
+  \qquad
+  \text{MSE} = \frac{1}{4N} \sum_{i=1}^{N} \sum_{j=1}^{4} \left(y_{ij} - \hat{y}_{ij}\right)^2
 \end{equation}
+Intrările $\mathbf{x} \in [0,1]^6$ sunt puls mediu/maxim (Tanaka), distanță, durată, viteză medie și calorii; ieșirile $\hat{\mathbf{y}} \in [0,1]^4$ estimează \textbf{Scor Efort} ($0\text{--}100$), \textbf{Risc Oboseală} ($\%$) \& \textbf{Recuperare} ($4\text{--}48\text{ h}$), \textbf{Cadență optimă} ($65\text{--}100\text{ RPM}$) și \textbf{Pregătire} ($15\text{--}100$). Ponderile exportate în \texttt{cycling\_effort\_model.json} rulează \textbf{100\% local} în \texttt{CyclingEffortMlEngine.kt} ($< 1\text{ ms}$, fără internet).
 
-Ponderile antrenate sunt exportate în \texttt{assets/cycling\_effort\_model.json} și încărcate de \texttt{CyclingEffortMlEngine.kt}, care execută propagarea înainte \textbf{100\% local pe telefon} în sub $1\text{ ms}$, fără conexiune la internet.
-
-\section{Rezultate de validare și simulatorul interactiv}
-Modelul a obținut \textbf{$\text{Train MSE} = 0{,}000397$}, \textbf{$\text{Val MSE} = 0{,}000409$} și o eroare medie absolută pe scorul de efort de \textbf{$\text{Val MAE} = 1{,}89\text{ puncte}$} (din $100$). Tabelul~\ref{tab:ml-calibration} confirmă comportamentul strict monoton pe profiluri reprezentative de ciclism.
+Modelul obține \textbf{$\text{Train MSE} = 0{,}000397$}, \textbf{$\text{Val MSE} = 0{,}000409$} și \textbf{$\text{Val MAE Efort} = 1{,}89\text{ pct}$}, cu calibrare strict monotonă (Tabelul~\ref{tab:ml-calibration}). Ecranul \emph{Analiză ML} (Figura~\ref{fig:tab-ml}) include și simulatorul izolat \emph{„Ce-ar fi dacă?”} (3 slidere live: puls, distanță, durată).
 
 \begin{table}[H]
   \centering
-  \caption{Calibrarea modelului MLP on-device pe profiluri reprezentative de tură.}
+  \small
+  \caption{Calibrarea monotonă a modelului MLP on-device pe profiluri reprezentative.}
   \label{tab:ml-calibration}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
@@ -332,87 +278,52 @@ Modelul a obținut \textbf{$\text{Train MSE} = 0{,}000397$}, \textbf{$\text{Val 
   \end{tabular}
 \end{table}
 
-Ecranul \emph{Analiză ML} (Figura~\ref{fig:tab-ml}) include și un simulator interactiv \emph{„Ce-ar fi dacă?”} cu 3 slidere (puls mediu, distanță, durată), astfel încât utilizatorul să poată observa instant impactul unui puls mai mare susținut sau al unei distanțe mai lungi asupra efortului și recuperării, fără a altera datele reale din Health Connect.
-
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.68\textwidth]{02_analiza_ml.png}
-  \caption{Tab-ul \emph{Analiză ML}: predicții on-device pentru tura Feleacu și simulatorul interactiv \emph{„Ce-ar fi dacă?”}.}
+  \includegraphics[width=0.52\textwidth]{02_analiza_ml.png}
+  \caption{Tab-ul \emph{Analiză ML}: estimări on-device și simulatorul interactiv \emph{„Ce-ar fi dacă?”}.}
   \label{fig:tab-ml}
 \end{figure}
 
 % =============================================================================
-% CAPITOLUL 5
+% 5. ANTRENOR AI
 % =============================================================================
-\chapter{Antrenorul AI Conversațional (Google AI Studio)}
+\section{Antrenorul AI Conversațional (Google AI Studio)}
 
-\section{Integrarea Gemini 2.5 Flash și confidențialitatea cheii API}
-Tab-ul \emph{Antrenor AI} (Figura~\ref{fig:tab-ai}) conectează aplicația la modelul \textbf{Gemini 2.5 Flash} prin API-ul Google AI Studio~\cite{geminiapi}. Cererile HTTPS sunt executate asincron pe \texttt{Dispatchers.IO} de către \texttt{GeminiCoachClient.kt}, cu parametri calibrați pentru răspunsuri rapide și complete (\texttt{thinkingBudget = 0}, \texttt{maxOutputTokens = 1024}).
+Tab-ul \emph{Antrenor AI} (Figura~\ref{fig:tab-ai}) integrează \textbf{Gemini 2.5 Flash}~\cite{geminiapi} prin \texttt{GeminiCoachClient.kt} (\texttt{thinkingBudget = 0}, \texttt{maxOutputTokens = 1024}). Cheia gratuită Google AI Studio este stocată exclusiv local (\texttt{SharedPreferences} sau \texttt{local.properties}).
 
-Pentru securitate, cheia API nu este inclusă niciodată în repository: \texttt{ApiKeyStore.kt} permite introducerea cheii direct din aplicație (salvată local în \texttt{SharedPreferences}) sau configurarea opțională în \texttt{local.properties} (\texttt{GEMINI\_API\_KEY}), ignorat prin \texttt{.gitignore}.
-
-\section{Ghidul editabil de comportament (\texttt{ai\_coach\_persona.md})}
-O caracteristică distinctivă a aplicației este separarea personalității AI-ului de codul Kotlin printr-un fișier Markdown dedicat, \texttt{app/src/main/assets/ai\_coach\_persona.md}, încărcat automat în câmpul oficial \texttt{systemInstruction} al API-ului Gemini alături de telemetria reală din Health Connect și predicția modelului ML.
-
-Ghidul stabilește explicit:
+Comportamentul asistentului este separat de cod prin fișierul editabil \texttt{assets/ai\_coach\_persona.md}, trimis automat în \texttt{systemInstruction} împreună cu telemetria Health Connect și predicția ML:
 \begin{itemize}
-  \item \textbf{Ton și structură}: limbă română naturală, răspunsuri concise ($90\text{--}160$ de cuvinte, text simplu fără formatare Markdown brută, maxim 3 recomandări punctuale), fără clișee motivaționale goale.
-  \item \textbf{Ancorare în date reale}: citarea concretă a distanței, vitezei medii, pulsului/zonei Z1--Z5 și scorului ML; interdicția de a inventa valori atunci când nu există date sincronizate.
-  \item \textbf{Reguli fiziologice și siguranță medicală}: la risc de oboseală $\ge 70\%$ sau scor de efort $\ge 80$, prioritizarea recuperării active (Z1--Z2), hidratării și somnului; la semnale de alarmă (dureri în piept, amețeli, accidentări), recomandarea imediată de oprire a efortului și consult medical.
+  \item \textbf{Stil și structură}: română naturală, răspunsuri concise ($90\text{--}160$ cuvinte, text simplu, maxim 3 recomandări), fără clișee motivaționale și fără inventarea datelor lipsă.
+  \item \textbf{Decizie fiziologică și siguranță}: la risc de oboseală $\ge 70\%$ sau scor $\ge 80$ prioritizează recuperarea (Z1--Z2, hidratare, somn); la semnale de alarmă (dureri în piept, amețeli) recomandă oprirea imediată și consult medical.
+  \item \textbf{UX intuitiv}: 3 sugestii rapide de ciclism, păstrarea mesajului la schimbarea tab-ului și buton \emph{„Reîncearcă”} în caz de eroare de rețea.
 \end{itemize}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.68\textwidth]{03_antrenor_ai.png}
-  \caption{Tab-ul \emph{Antrenor AI}: configurare locală a cheii Google AI Studio, sugestii rapide de ciclism și interfață de chat.}
+  \includegraphics[width=0.52\textwidth]{03_antrenor_ai.png}
+  \caption{Tab-ul \emph{Antrenor AI}: cheie API locală, sugestii rapide de ciclism și chat contextual.}
   \label{fig:tab-ai}
 \end{figure}
 
 % =============================================================================
-% CAPITOLUL 6
+% 6. DESIGN, ACCESIBILITATE & TESTARE
 % =============================================================================
-\chapter{Design UI/UX, Accesibilitate și Testare}
+\section{Design UI/UX, Accesibilitate și Testare}
 
-\section{Principii de design și accesibilitate}
-Interfața aplicației urmează un stil vizual curat de tip \emph{Operate-mode} (inspirat de aplicațiile moderne de telemetrie medicală și sportivă):
+Interfața Jetpack Compose~\cite{compose} a fost rafinată prin două runde de audit UX:
 \begin{itemize}
-  \item \textbf{Aspect curat și aerisit}: informațiile sunt grupate în suprafețe unice cu separatoare fine de $1\text{ dp}$, accent principal \emph{clinical-teal} (\texttt{\#0F766E}) și accent semantic roz (\texttt{\#BE123C}) rezervat exclusiv ritmului cardiac.
-  \item \textbf{Temă Light \& Dark}: adaptare automată la tema sistemului, păstrând contrast ridicat ($\ge 4{,}5:1$) și cifre tabulare aliniate (\texttt{tnum}).
-  \item \textbf{Încărcare fluidă}: în timpul citirii datelor, aplicația afișează contururi de previzualizare (\emph{skeleton}) care respectă structura dashboard-ului.
-  \item \textbf{Accesibilitate}: la \texttt{fontScale} $\ge 1{,}35\times$, metricile se stivuiesc automat vertical pentru a preveni suprapunerile; elementele de listă și sliderele ML expun etichete semantice complete pentru \textbf{TalkBack}.
+  \item \textbf{Design și accesibilitate}: aspect curat cu separatoare fine de $1\text{ dp}$, \textbf{temă Light \& Dark} cu contrast $\ge 4{,}5:1$, încărcare fluidă prin contururi de previzualizare (\emph{skeleton}), stivuire automată verticală la \texttt{fontScale} $\ge 1{,}35\times$ și suport complet \textbf{TalkBack}.
+  \item \textbf{Edge case-uri tratate}: (1) \emph{permisiuni parțiale} în Health Connect --- aplicația afișează metricile disponibile și un banner de completare, fără crash; (2) \emph{lipsă date sau internet} --- ecran gol cu link spre setările Health Connect, respectiv rollback al mesajului eșuat + \emph{„Reîncearcă”} în chat-ul AI; (3) \emph{izolare What-If} --- simularea nu contaminează datele reale.
+  \item \textbf{Verificare automată}: compilare curată (\texttt{:app:assembleDebug} --- 0 erori, 0 warning-uri Kotlin), verificare live pe emulatorul \texttt{Pixel\_10\_Pro\_Fold} și 3 suite de teste unitare JUnit 4 (\texttt{HealthModelsTest}, \texttt{CyclingEffortMlEngineTest}, \texttt{GeminiCoachPromptTest}).
 \end{itemize}
 
-\section{Tratarea cazurilor limită (\emph{Edge Cases})}
-Aplicația a fost auditată și întărită pentru scenarii reale de utilizare:
-\begin{enumerate}
-  \item \textbf{Permisiuni parțiale în Health Connect}: dacă utilizatorul acordă doar permisiunea pentru pași și refuză pulsul, aplicația nu eșuează, ci afișează datele disponibile împreună cu un banner dedicat pentru acordarea permisiunilor lipsă.
-  \item \textbf{Lipsă date sau conexiune la internet}: distinge clar între absența datelor (oferind link direct spre setările Health Connect și opțiunea de test pe emulator) și erorile de rețea/cheie invalidă din Antrenorul AI (cu rollback curat al mesajului eșuat și buton \emph{„Reîncearcă”}).
-  \item \textbf{Izolarea simulării What-If}: modificarea sliderelor din tab-ul \emph{Analiză ML} nu afectează niciodată valorile reale afișate în tab-ul \emph{Ciclism} sau contextul real trimis către Gemini.
-\end{enumerate}
-
-\section{Verificare și teste unitare}
-Proiectul compilează curat (\texttt{:app:assembleDebug} --- \textbf{0 erori, 0 warning-uri Kotlin}) și include 3 suite de teste unitare JUnit 4 rulate prin \texttt{:app:testDebugUnitTest}:
-\begin{itemize}
-  \item \texttt{HealthModelsTest}: verifică formatarea în română (\texttt{ro\_RO}), agregarea pulsului (listă goală, un eșantion, eșantioane multiple) și detecția dashboard-ului gol.
-  \item \texttt{CyclingEffortMlEngineTest}: validează parsarea \texttt{cycling\_effort\_model.json}, siguranța la intrări zero (fără \texttt{NaN}), limitele fiziologice ale cadenței/recuperării, monotonicitatea scorurilor și proveniența dataset-ului.
-  \item \texttt{GeminiCoachPromptTest}: verifică încărcarea reală a \texttt{ai\_coach\_persona.md}, plasarea în \texttt{systemInstruction}, normalizarea alternanței \texttt{user/model} și configurarea \texttt{maxOutputTokens = 1024} / \texttt{thinkingBudget = 0}.
-\end{itemize}
-Aplicația a fost instalată și verificată live pe emulatorul Android \texttt{Pixel\_10\_Pro\_Fold} (API 34+) fără excepții \texttt{AndroidRuntime}.
-
 % =============================================================================
-% CAPITOLUL 7
+% 7. CONCLUZII
 % =============================================================================
-\chapter{Concluzii și Direcții Viitoare}
+\section{Concluzii și Direcții Viitoare}
 
-\section{Concluzii}
-Proiectul \textbf{CycleHealth} demonstrează că o aplicație mobilă Android pentru ciclism poate fi simultan simplă ca arhitectură, transparentă ca funcționare și avansată tehnic. Integrarea nativă cu \textbf{Google Health Connect}, rularea locală a unui model \textbf{MLP} antrenat pe peste $806.000$ de curse reale ($\text{Val MSE} = 0{,}000409$, latență $< 1\text{ ms}$) și integrarea unui \textbf{Antrenor AI} controlat printr-un fișier Markdown editabil oferă utilizatorului informații clare și acționabile, păstrând controlul deplin asupra datelor personale.
-
-\section{Direcții viitoare de dezvoltare}
-\begin{itemize}
-  \item \textbf{Conectivitate Bluetooth Low Energy (BLE)}: integrarea directă a centurilor de puls (profil GATT \texttt{0x180D}) și a senzorilor de cadență (\texttt{0x1816}) în timpul turei.
-  \item \textbf{Înregistrare trasee GPS și suport GPX}: serviciu de fundal (\texttt{ForegroundService}) rezistent la \emph{Doze Mode}, randare hartă vectorială, profil de elevație și import/export în format standard \texttt{.gpx}.
-  \item \textbf{Calibrare personalizată a modelului ML}: adaptarea progresivă a pragurilor de oboseală și pregătire pe baza istoricului pe $30\text{--}90$ de zile al fiecărui ciclist.
-\end{itemize}
+\textbf{CycleHealth} demonstrează integrarea curată a trei direcții cheie din calculul mobil: telemetrie reală prin \textbf{Google Health Connect}, inferență \textbf{ML on-device} antrenată pe $806.189$ curse reale ($\text{Val MSE} = 0{,}000409$, $< 1\text{ ms}$) și coaching \textbf{AI} controlat prin Markdown. Direcțiile viitoare vizează conectarea senzorilor \textbf{BLE} (puls \texttt{0x180D}, cadență \texttt{0x1816}), înregistrarea traseelor \textbf{GPS/GPX} în \texttt{ForegroundService} și calibrarea personalizată a modelului ML pe istoricul ciclistului.
 
 % =============================================================================
 % BIBLIOGRAFIE
