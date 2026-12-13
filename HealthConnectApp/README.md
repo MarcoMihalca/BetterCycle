@@ -8,6 +8,14 @@ Aplicație Android (Kotlin + Jetpack Compose Material 3) pentru **ciclism și te
 
 ---
 
+## Capturi de ecran
+
+| Ciclism (Health Connect) | Analiză ML (On-Device) | Antrenor AI (Gemini) |
+| :---: | :---: | :---: |
+| ![Ciclism](../docs/screenshots/01_ciclism_dashboard.png) | ![Analiză ML](../docs/screenshots/02_analiza_ml.png) | ![Antrenor AI](../docs/screenshots/03_antrenor_ai.png) |
+
+---
+
 ## 1. Structura proiectului
 
 ```text
@@ -24,7 +32,7 @@ HealthConnectApp/
         ├── main/
         │   ├── AndroidManifest.xml                          # Permisiuni Health Connect + INTERNET, PrivacyRationaleActivity
         │   ├── assets/cycling_effort_model.json             # Greutăți MLP și statistici de normalizare exportate
-│   ├── assets/ai_coach_persona.md                   # Ghid editabil de comportament și personalitate pentru Antrenorul AI
+        │   ├── assets/ai_coach_persona.md                   # Ghid editabil de comportament și personalitate pentru Antrenorul AI
         │   ├── res/values/strings.xml                       # Numele aplicației (CycleHealth)
         │   └── java/ro/utcn/healthconnectapp/
         │       ├── MainActivity.kt                          # Activity principală + conectare HealthViewModel
