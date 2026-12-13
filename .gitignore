@@ -1,0 +1,10 @@
+# Local IDE & Gradle artifacts
+.idea/caches/
+**/.gradle/
+**/build/
+**/local.properties
+*.iml
+
+# Large local cycling dataset archive (not tracked in Git)
+archive/
+archive.zip
