@@ -8,3 +8,6 @@
 # Large local cycling dataset archive (not tracked in Git)
 archive/
 archive.zip
+
+# Local PowerPoint presentation files
+docs/presentation/
